@@ -1,0 +1,774 @@
+/* GLOBALNE USTAWIENIA */
+/* --- 1. OGÓLNE STYLIZACJE I TŁO --- */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    /* DODAJ TĘ LINIIKĘ, ABY UKRYĆ HORIZONTAL SCROLL BAR */
+    overflow-x: hidden; 
+}
+/* ... reszta style.css ... */
+/* GŁÓWNY KONTENER GRY */
+.loldle-container {
+    background-color: #1f1f1f; /* Ciemniejsza karta */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7); /* Głęboki cień */
+    width: 95%;
+    max-width: 900px;
+    text-align: center;
+    border: 1px solid #333; /* Delikatna ramka */
+}
+
+/* NAGŁÓWKI */
+h1 {
+    color: #00bcd4; /* Cyjanowy akcent Loldle */
+    margin-bottom: 5px;
+    font-size: 2.2em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+p {
+    color: #a0a0a0;
+    margin-bottom: 25px;
+}
+
+/* WEJŚCIE I PRZYCISK */
+.input-area {
+    margin-bottom: 25px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+#guess-input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background-color: #2c2c2c;
+    color: #e0e0e0;
+    width: 70%;
+    font-size: 17px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#guess-input:focus {
+    border-color: #00bcd4;
+    box-shadow: 0 0 5px #00bcd480;
+    outline: none;
+}
+
+#guess-button {
+    padding: 12px 25px;
+    background-color: #00bcd4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#guess-button:hover {
+    background-color: #0097a7;
+    transform: translateY(-1px);
+}
+
+#guess-button:disabled {
+    background-color: #444;
+    cursor: not-allowed;
+}
+
+/* TABELA WYNIKÓW */
+.results-area {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate; /* Wymagane dla border-spacing */
+    border-spacing: 0 6px; /* Odstępy między wierszami */
+}
+
+thead th {
+    padding: 15px 8px;
+    background-color: #2c2c2c;
+    color: #bc6c25;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-bottom: 2px solid #00bcd4;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+tbody tr {
+    transition: background-color 0.3s;
+}
+
+tbody tr:hover {
+    background-color: #252525;
+}
+
+td {
+    padding: 15px 8px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+    border: none; /* Usuwamy standardowe ramki tabeli */
+    border-bottom: 1px solid #333;
+    background-color: #242424;
+}
+
+/* KLASY KOLORÓW DLA KOMÓREK (WIZUALNE WSKAZÓWKI) */
+
+/* Zielony: Prawidłowy atrybut */
+.correct {
+    background-color: #225725 !important; /* Bardziej stonowana zieleń */
+    color: white;
+    font-weight: bold;
+}
+
+/* Żółty: Częściowo Prawidłowy lub kierunek */
+.partial {
+    background-color: #7b5f00 !important; /* Ciemniejszy, stonowany bursztyn */
+    color: white;
+    font-weight: bold;
+}
+
+/* Czerwony: Nieprawidłowy atrybut */
+.incorrect {
+    background-color: #5c2c2c !important; /* Ciemniejsza, stonowana czerwień */
+    color: white;
+}
+
+/* Komunikaty końcowe */
+#game-message {
+    padding: 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 25px;
+    font-size: 1.1em;
+    display: none;
+}
+
+#game-message.win {
+    background-color: #1a471c;
+    color: #76ff03;
+    border: 1px solid #76ff03;
+}
+
+#game-message.lose {
+    background-color: #4f1f1f;
+    color: #ff5252;
+    border: 1px solid #ff5252;
+}
+
+#restart-button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #444;
+    color: #e0e0e0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+#restart-button:hover {
+    background-color: #555;
+}
+/* NOWE STYLE DLA OBRAZKA W TABELI */
+
+.guess-image-cell {
+    width: 60px; /* Szerokość komórki */
+    padding: 5px !important; /* Mniejsze padding dla tej komórki */
+}
+
+.guess-image {
+    width: 50px; /* Rozmiar samego obrazka */
+    height: 50px;
+    object-fit: cover; /* Upewnia się, że obrazek wypełnia pole bez zniekształceń */
+    border-radius: 4px;
+    border: 1px solid #555;
+    display: block;
+    margin: 0 auto;
+}
+/* STYLI DLA NIESTANDARDOWEJ LISTY WYBORU ZE ZDJĘCIAMI (CUSTOM DROPDOWN) */
+
+.input-area-container {
+    position: relative; /* Umożliwia pozycjonowanie dropdownu względem tego kontenera */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centrowanie input-area */
+    width: 100%;
+}
+
+.input-area {
+    /* Upewnij się, że input-area nadal wygląda dobrze */
+    width: 70%; 
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+#guess-input {
+    z-index: 1001; /* Upewnij się, że input jest nad dropdownem */
+    position: relative;
+    /* Usuń width: 70% z #guess-input, bo jest w input-area */
+    width: 100%; 
+}
+
+.custom-dropdown {
+    position: absolute;
+    top: 100%; /* Rozpocznij zaraz pod inputem */
+    left: 15%; /* Ustaw szerokość i pozycję tak, by zgadzała się z inputem */
+    width: 68%; 
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: #2c2c2c;
+    border: 1px solid #bc6c25;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    text-align: left;
+    display: none; /* Domyślnie ukryty */
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #3c3c3c;
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:hover, .dropdown-item.selected {
+    background-color: #bc6c25; /* Lekki akcent cyjanowy przy najechaniu */
+}
+
+.dropdown-item-image {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 15px;
+    border: 1px solid #555;
+}
+
+.dropdown-item-text {
+    font-size: 16px;
+    color: #e0e0e0;
+}
+/* --- W SEKCJI STYLI TABELI WYNIKÓW --- */
+/* Ustawienia szerokości kolumn */
+/* ... */
+
+th:nth-child(2), td:nth-child(2) { /* Fenotyp */
+    width: 15%;
+    text-align: left; 
+    font-weight: bold;
+    /* DODAJ TE DWIE LINIE: */
+    word-wrap: break-word; /* Działa w IE/Edge */
+    overflow-wrap: break-word; /* Działa w większości nowoczesnych przeglądarek */
+    /* Tekst zostanie zawinięty, a komórka powiększy się w pionie, 
+       zamiast rozciągać tabelę w poziomie. */
+}
+/* ... */
+.results-area {
+    overflow-x: hidden; /* ZMIEŃ 'auto' na 'hidden' */
+    border-radius: 8px;
+    
+}
+/* --- WIZUALIZACJA PROGRESU PRÓB (PASEK) --- */
+
+#progress-bar-container {
+    width: 100%;
+    max-width: 500px; /* Ograniczenie szerokości paska, aby pasował do inputu */
+    margin: 10px auto 25px;
+    text-align: left;
+}
+
+.progress-bar-label {
+    color: #aaa;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+#guess-progress-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px; /* Odstępy między poszczególnymi próbami */
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: #333;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.guess-slot {
+    flex-grow: 1;
+    background-color: #555; /* Kolor nieużytej próby */
+    border-radius: 2px;
+    transition: background-color 0.4s;
+}
+
+.guess-slot.used {
+    background-color: #f44336; /* Czerwony kolor dla użytej próby */
+}
+.correct, .partial, .incorrect {
+    animation: flipIn 0.6s ease forwards;
+    backface-visibility: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes flipIn {
+    0% { transform: rotateY(-90deg); opacity: 0; }
+    100% { transform: rotateY(0deg); opacity: 1; }
+}
+/* Styl dla wszystkich komórek wyników */
+#guesses-table-body td {
+    padding: 10px;
+    border: 2px solid #222; /* Ciemne obramowanie między kafelkami */
+    border-radius: 4px;      /* Delikatne zaokrąglenie jak w LoLdle */
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); /* Lepsza czytelność tekstu */
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+/* Efekt wgłębienia i cienia dla kolorów (punkt 4) */
+.correct, .partial, .incorrect {
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5), 0 2px 5px rgba(0, 0, 0, 0.3);
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+}
+
+/* Kolory bazowe z Twojego zdjęcia */
+.correct { background-color: #1a5e20 !important; } /* Ciemna zieleń */
+.partial { background-color: #8a6d0a !important; } /* Brudny żółty/pomarańcz */
+.incorrect { background-color: #5e1a1a !important; } /* Ciemna czerwień */
+
+/* Opcjonalnie: efekt po najechaniu myszką */
+#guesses-table-body tr:hover td {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+/* Styl dla kafelków z animacją */
+.reveal-anim {
+    opacity: 0;
+    transform: rotateY(-90deg);
+    animation: flipIn 0.8s ease-out forwards;
+    backface-visibility: hidden;
+}
+
+@keyframes flipIn {
+    0% {
+        opacity: 0;
+        transform: rotateY(-90deg);
+    }
+    100% {
+        opacity: 1;
+        transform: rotateY(0deg);
+    }
+}
+
+/* Opcjonalnie: dodaj perspektywę do tabeli, aby efekt 3D był widoczny */
+#guesses-table-body tr {
+    perspective: 1000px;
+}
+.legend-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border: 1px solid #444;
+}
+
+#toggle-legend {
+    background: #00bcd4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.legend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #222;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+.legend-item img {
+    width: 80px; /* Małe, czytelne ikonki */
+    height: 80px;
+    margin-bottom: 10px;
+    object-fit: contain;
+}
+
+.legend-item span {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    /* Ścieżka do grafiki mapy */
+    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png'), 
+                      url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+    background-color: #121212; /* Bardzo ciemny kolor bazowy */
+    background-repeat: repeat, no-repeat;
+    background-position: center;
+    background-size: auto, cover;
+    background-attachment: fixed;
+    /* Efekt przyciemnienia mapy */
+    background-blend-mode: overlay;
+    
+    background-size: 150%; /* Powiększenie mapy (100% to szerokość okna, 150% to znaczne powiększenie) */
+    background-attachment: fixed; /* Mapa nie przesuwa się przy przewijaniu strony */
+
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Opcjonalnie: dodaj półprzezroczystą nakładkę na kontener gry, 
+aby mapa nie utrudniała czytania tekstu */
+.container {
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(5px); /* Efekt rozmycia tła pod grą */
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1000px;
+}
+table {
+    background: rgba(30, 30, 30, 0.9);
+    border-collapse: separate;
+    border-spacing: 5px;
+}
+
+th, td {
+    padding: 12px;
+    border-radius: 4px;
+}
+@media (max-width: 768px) {
+    body {
+        background-size: 300%; /* Na telefonach mapa musi być dużo większa, żeby było widać kontynenty */
+        background-position: 30% center; /* Przesunięcie, by wyśrodkować np. Europę/Afrykę */
+    }
+}
+.legend-grid {
+    display: grid;
+    /* Zmieniamy na mniejszy minmax, aby więcej kart mieściło się w rzędzie */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 15px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(35, 35, 35, 0.9);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    text-align: center;
+}
+
+.legend-item img {
+    /* Ustawiamy stałą wysokość, aby wszystkie zdjęcia w rzędzie były równe */
+    height: 140px; 
+    width: auto;   /* Szerokość dopasuje się do wysokości zachowując proporcje */
+    max-width: 100%;
+    object-fit: contain; /* Gwarantuje, że zdjęcie nie zostanie ucięte */
+    margin-bottom: 10px;
+    border-radius: 5px;
+    background: #fff; /* Opcjonalnie: białe tło pod grafiką, jeśli schematy są czarne */
+}
+
+.legend-item span {
+    font-size: 0.85rem; /* Nieco mniejsza czcionka, by tekst nie rozpychał karty */
+    color: #ccc;
+}
+
+.legend-item strong {
+    color: #bc6c25;
+    font-size: 0.95rem;
+    display: block;
+    margin-bottom: 4px;
+}
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+#phenotype-input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(30, 30, 30, 0.9);
+    border: 2px solid #444;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+}
+
+.dropdown-content {
+    display: none; /* Ukryte na start */
+    position: absolute;
+    width: 100%;
+    max-height: 400px;
+    overflow-y: auto;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid #bc6c25;
+    border-radius: 8px;
+    z-index: 1000;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+}
+
+/* Nagłówek kontynentu */
+.continent-group {
+    background: rgba(0, 188, 212, 0.1);
+    color: #00bcd4;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #333;
+}
+
+/* Pojedyncza opcja */
+.dropdown-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    border-bottom: 1px solid #222;
+}
+
+.dropdown-item:hover {
+    background: #00bcd4;
+    color: black;
+}
+/* --- PALETA BARW: DEEP EARTH --- */
+:root {
+    --bg-color: #212220;      /* Głęboka ziemia */
+    --card-bg: #2b2622;      /* Glina */
+    --accent-sand: #d4a373;  /* Piaskowy */
+    --accent-moss: #606c38;  /* Mech */
+    --accent-clay: #bc6c25;  /* Wypalona glina */
+    --text-parchment: #faedcd;/* Pergaminowy tekst */
+    --correct-green: #2d4a22;
+    --partial-yellow: #856a1b;
+    --incorrect-red: #5e2424;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', serif;
+    background-color: var(--bg-color);
+    /* Tekstura ziemi i ciemna mapa w tle */
+    background-image: 
+        linear-gradient(rgba(26, 22, 18, 0.9), rgba(26, 22, 18, 0.9)),
+        url('https://www.transparenttextures.com/patterns/dark-matter.png'),
+        url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+    background-size: auto, auto, 150%;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-parchment);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+.loldle-container {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(0,0,0,0.5);
+    width: 95%;
+    max-width: 1000px;
+    text-align: center;
+    border: 2px solid #3d352e;
+}
+
+/* NAGŁÓWKI */
+.logo-text {
+    color: var(--accent-sand);
+    font-size: 3em;
+    letter-spacing: 8px;
+    margin: 0;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.subtitle-text {
+    color: var(--accent-clay);
+    font-size: 1.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+/* INPUT AREA - Efekt wyrycia */
+.input-area {
+    margin: 30px 0;
+    display: flex;
+    gap: 0; /* Brak odstępu dla efektu całości */
+    justify-content: center;
+}
+
+#guess-input {
+    padding: 15px 20px;
+    border-radius: 12px 0 0 12px;
+    border: 2px solid #1a1612;
+    background-color: #1a1612;
+    color: var(--text-parchment);
+    width: 60%;
+    font-size: 16px;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+#guess-button {
+    padding: 15px 30px;
+    background-color: var(--accent-moss);
+    color: var(--text-parchment);
+    border: 2px solid #1a1612;
+    border-left: none;
+    border-radius: 0 12px 12px 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#guess-button:hover:not(:disabled) {
+    background-color: var(--accent-clay);
+}
+
+/* TABELA WYNIKÓW */
+.results-area {
+    overflow-x: auto;
+    margin-top: 40px;
+}
+
+table {
+    width: 100%;
+    border-spacing: 8px;
+    border-collapse: separate;
+}
+
+th {
+    color: var(--accent-sand);
+    font-size: 0.8em;
+    letter-spacing: 2px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--accent-clay);
+}
+
+td {
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 12px 5px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* KAFELKI WYNIKÓW */
+.correct { background-color: var(--correct-green) !important; border-color: #4b7a3a !important; }
+.partial { background-color: var(--partial-yellow) !important; border-color: #b3912b !important; }
+.incorrect { background-color: var(--incorrect-red) !important; border-color: #8c3636 !important; }
+
+/* DROPDOWN */
+.custom-dropdown {
+    background: #1a1612;
+    border: 1px solid var(--accent-sand);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    left: 17%; /* Dopasowanie do inputa */
+    width: 60%;
+}
+
+.dropdown-item {
+    border-bottom: 1px solid #2b2622;
+    color: var(--text-parchment);
+}
+
+.dropdown-item:hover {
+    background-color: var(--accent-moss);
+}
+
+/* PROGRES */
+#guess-progress-bar {
+    background-color: #1a1612;
+    height: 12px;
+    border: 1px solid var(--accent-clay);
+}
+
+.guess-slot.used {
+    background-color: var(--accent-clay);
+    box-shadow: 0 0 10px var(--accent-clay);
+}
+
+/* SŁOWNIK */
+.legend-container {
+    background: rgba(0,0,0,0.2);
+    border-color: var(--accent-clay);
+    margin-top: 50px;
+}
+
+#toggle-legend {
+    background: transparent;
+    border: 1px solid var(--accent-sand);
+    color: var(--accent-sand);
+}
+
+/* ANIMACJA FLIP */
+.reveal-anim {
+    animation: earthReveal 0.6s ease-out forwards;
+}
+
+@keyframes earthReveal {
+    0% { transform: scale(0.8); opacity: 0; filter: grayscale(1); }
+    100% { transform: scale(1); opacity: 1; filter: grayscale(0); }
+}
+
+/* RESPONSYWNOŚĆ */
+@media (max-width: 768px) {
+    .loldle-container { padding: 15px; }
+    #guess-input { width: 50%; }
+    .logo-text { font-size: 2em; }
+}
